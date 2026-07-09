@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parecer Atuarial Comparativo | Word × BACEN | SQG Âncora</title>
+<style>
+:root{
+  --bg:#eef2f6;--paper:#fff;--ink:#101828;--muted:#667085;--line:#d0d7e2;
+  --navy:#07111f;--blue:#1d4ed8;--green:#047857;--amber:#b45309;--red:#b42318;--purple:#6d28d9;
+  --soft-blue:#eff6ff;--soft-green:#ecfdf3;--soft-amber:#fffbeb;--soft-red:#fef3f2;
+  --shadow:0 16px 46px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 Arial,Helvetica,sans-serif}
+.app{display:grid;grid-template-columns:318px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--navy);color:white;padding:24px 18px}
+aside h1{font-size:20px;line-height:1.18;margin:5px 0 8px}
+aside p{font-size:12px;color:#cbd5e1;margin:0 0 18px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd}
+nav a{display:block;text-decoration:none;color:#e0ecff;padding:9px 11px;border-radius:11px;font-size:13px;margin:2px 0}
+nav a:hover{background:rgba(255,255,255,.09)}
+.content{min-width:0}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:11px 28px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+button{background:var(--navy);color:white;border:0;border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer}
+button.secondary{background:#f8fafc;color:var(--ink);border:1px solid var(--line)}
+main{padding:28px;max-width:1600px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#07111f,#1e3a8a 58%,#0e7490);color:white;border-radius:26px;padding:36px;box-shadow:var(--shadow);margin-bottom:18px}
+.hero h2{font-size:34px;line-height:1.12;margin:0 0 9px}
+.hero p{max-width:1180px;color:#dbeafe;margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;color:#eff6ff;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.11);padding:6px 10px;border-radius:999px}
+.grid{display:grid;gap:16px}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:23px;margin-bottom:18px;box-shadow:var(--shadow);overflow:hidden}
+.card h3{font-size:22px;margin:0 0 12px}
+.card h4{font-size:16px;margin:18px 0 8px}
+.kpi{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi b{display:block;font-size:23px;line-height:1.15;margin-top:6px}
+.kpi small{color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:white;margin-top:10px}
+table{border-collapse:separate;border-spacing:0;min-width:1180px;width:100%;font-size:13px}
+th,td{border-bottom:1px solid #edf2f7;padding:9px 10px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit;z-index:1}
+th{background:#f8fafc;color:#344054;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:hover td{background:#fbfdff}
+.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.ok{background:var(--soft-green);color:var(--green);border-color:#abefc6}
+.warnb{background:var(--soft-amber);color:var(--amber);border-color:#fedf89}
+.bad{background:var(--soft-red);color:var(--red);border-color:#fecdca}
+.callout{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.info{background:var(--soft-blue);border-color:#bfdbfe}
+.good{background:var(--soft-green);border-color:#abefc6}
+.warning{background:var(--soft-amber);border-color:#fedf89}
+.danger{background:var(--soft-red);border-color:#fecdca}
+.answer{border-left:4px solid var(--blue);background:#f8fbff;border-radius:13px;padding:13px 15px;margin:10px 0}
+.chart{border:1px solid var(--line);border-radius:18px;padding:14px;background:white;overflow:auto;margin-top:10px}
+.chart svg{min-width:930px}
+.form{display:grid;grid-template-columns:repeat(6,minmax(135px,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#344054;margin-bottom:5px}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:white}
+.footer{font-size:12px;color:var(--muted);padding:0 0 28px}
+.mobile{display:none}
+.scorebar{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;min-width:130px}
+.scorebar span{display:block;height:100%;background:linear-gradient(90deg,#b42318,#b45309,#047857)}
+@media(max-width:1180px){
+ .app{grid-template-columns:1fr} aside{display:none;position:fixed;z-index:100;width:318px} .mobile{display:inline-block}
+ main{padding:18px} .grid4{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3,.grid2{grid-template-columns:1fr} .form{grid-template-columns:repeat(2,1fr)} .hero{padding:24px} .hero h2{font-size:26px}
+}
+@media(max-width:640px){
+ main{padding:12px} .top{padding:10px 12px;align-items:flex-start;flex-direction:column} .grid4,.form{grid-template-columns:1fr} .card{padding:16px;border-radius:16px} .hero{border-radius:18px;padding:18px} .hero h2{font-size:22px} body{font-size:14px}
+}
+@media print{
+ body{background:white} .app{display:block} aside,.top{display:none!important} main{max-width:none;padding:0} .hero,.card,.kpi{box-shadow:none;break-inside:avoid} .table-wrap,.chart{overflow:visible} table{font-size:10px;min-width:0} .chart svg{min-width:0}
+}
+</style>
+
+<style id="sqg-back-home-style">
+.sqg-back-home{
+  position:fixed;right:18px;bottom:18px;z-index:99999;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 14px;border-radius:999px;
+  background:#07111f;color:#fff;text-decoration:none;
+  font:700 13px Arial,Helvetica,sans-serif;
+  box-shadow:0 12px 34px rgba(16,24,40,.22);
+}
+.sqg-back-home:hover{filter:brightness(1.12)}
+.sqg-top-home{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 12px;border-radius:999px;
+  background:#f8fafc;color:#101828;text-decoration:none;
+  border:1px solid #d0d7e2;font:700 13px Arial,Helvetica,sans-serif;
+}
+@media print{.sqg-back-home,.sqg-top-home{display:none!important}}
+@media(max-width:640px){.sqg-back-home{right:12px;bottom:12px;padding:10px 12px;font-size:12px}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="eyebrow">Due Diligence Atuarial</div>
+ <h1>Word × BACEN</h1>
+ <p>Comparação técnica para decisão de confiança e cotação SQG Âncora.</p>
+ <nav>
+  <a href="#executivo">1. Sumário executivo</a>
+  <a href="#metodo">2. Método e fontes</a>
+  <a href="#confiabilidade">3. Score de confiança</a>
+  <a href="#auditoria">4. Auditoria das bases</a>
+  <a href="#carteira">5. Carteira e exposição</a>
+  <a href="#taxas">6. Taxas e prêmio</a>
+  <a href="#montecarlo">7. Monte Carlo comparado</a>
+  <a href="#financeiro">8. Impacto financeiro</a>
+  <a href="#cinco">9. Cinco perguntas</a>
+  <a href="#recomendacao">10. Recomendação final</a>
+  <a href="#simulador">11. Simulador</a>
+ </nav>
+</aside>
+<div class="content">
+ <div class="top">
+  <strong>Parecer Comparativo SQG Âncora | Word × BACEN</strong>
+  <div><button class="secondary mobile" onclick="toggleMenu()">Menu</button><button onclick="window.print()">Exportar PDF</button></div>
+ </div>
+ <main>
+  <section class="hero">
+   <h2>Parecer Atuarial Comparativo: Word × BACEN</h2>
+   <p>Este documento espelha os estudos Word Only e BACEN Only em uma due diligence única. O objetivo é mostrar onde as bases convergem, onde divergem, qual fonte deve prevalecer para cada variável e qual cenário de cotação é mais defensável para o SQG.</p>
+   <div class="chips">
+    <span class="chip">Word: visão operacional</span>
+    <span class="chip">BACEN: visão regulatória</span>
+    <span class="chip">Híbrido: recomendação atuarial</span>
+    <span class="chip">Monte Carlo comparado</span>
+    <span class="chip">Data Quality Score</span>
+   </div>
+  </section>
+
+  <section id="executivo" class="grid grid4">
+   <div class="kpi"><span>Word P75 consolidado</span><b>0,4579%</b><small>base operacional</small></div>
+   <div class="kpi"><span>BACEN P75 consolidado</span><b>0,3097%</b><small>base regulatória</small></div>
+   <div class="kpi"><span>Híbrido P75 estimado</span><b>0,4034%</b><small>65% Word / 35% BACEN</small></div>
+   <div class="kpi"><span>Prêmio híbrido P75</span><b>R$ 35.638.976,77</b><small>sobre exposição Word</small></div>
+  </section>
+
+  <section class="card">
+   <h3>Conclusão executiva</h3>
+   <p>O Word é mais forte para variáveis operacionais de seguro: saldo declarado, novas inadimplências, sinistros, indenizações, recuperação e regras da apólice. O BACEN é mais forte para estrutura regulatória: cotas, grupos, carta média, prazo e inadimplência reportada. A melhor prática não é escolher uma base isolada; é usar uma <b>base híbrida com governança</b>.</p>
+   <div class="callout warning"><b>Recomendação:</b> usar o cenário Híbrido como referência de negociação, Word como teto conservador e BACEN como piso regulatório. Antes de proposta vinculante, reconciliar data-base, conceito de saldo devedor, inadimplência pós e recuperação.</div>
+  </section>
+
+  <section id="metodo" class="card">
+   <h3>Método e fontes</h3>
+   <div class="grid grid3">
+    <div class="callout info"><b>Word / Âncora</b><br>Fonte operacional. Contém saldos, prazos, taxas, inadimplência, novas inadimplências, prêmio, indenização, comissão, recuperação e regras de risco.</div>
+    <div class="callout info"><b>BACEN / Âncora</b><br>Fonte regulatória. Contém estrutura por grupo, cotas, Valor_médio_do_bem, prazo, meses remanescentes, taxa de administração e inadimplência reportada.</div>
+    <div class="callout info"><b>Híbrido atuarial</b><br>Usa BACEN para estrutura e Word para variáveis operacionais que não existem no BACEN. A taxa ilustrativa usa 65% Word e 35% BACEN.</div>
+   </div>
+  </section>
+
+  <section id="confiabilidade" class="card">
+   <h3>Data Quality Score</h3>
+   <div class="grid grid3">
+    <div class="kpi"><span>Score Word</span><b>81,4%</b><small>operacional forte</small></div>
+    <div class="kpi"><span>Score BACEN</span><b>69,4%</b><small>regulatório forte</small></div>
+    <div class="kpi"><span>Score Híbrido</span><b>89,4%</b><small>melhor fonte por variável</small></div>
+   </div>
+   <div class="table-wrap"><table id="scoreTable"></table></div>
+  </section>
+
+  <section id="auditoria" class="card">
+   <h3>Auditoria comparativa das bases</h3>
+   <p>Comparação direta das variáveis críticas. Diferenças altas não significam erro automático; podem refletir data-base, conceito regulatório versus operacional ou reconstrução atuarial.</p>
+   <div class="chart"><svg id="diffChart" viewBox="0 0 1180 460"></svg></div>
+   <div class="table-wrap"><table id="auditTable"></table></div>
+  </section>
+
+  <section id="carteira" class="card">
+   <h3>Carteira, exposição e severidade</h3>
+   <div class="grid grid2">
+    <div class="chart"><svg id="exposureChart" viewBox="0 0 1180 460"></svg></div>
+    <div class="chart"><svg id="saldoChart" viewBox="0 0 1180 460"></svg></div>
+   </div>
+  </section>
+
+  <section id="taxas" class="card">
+   <h3>Taxas e prêmio por cenário</h3>
+   <div class="chart"><svg id="rateChart" viewBox="0 0 1180 460"></svg></div>
+   <div class="table-wrap"><table id="quoteTable"></table></div>
+  </section>
+
+  <section id="montecarlo" class="card">
+   <h3>Monte Carlo comparado</h3>
+   <p>Comparação dos percentis gerados nos estudos Word Only e BACEN Only. A curva Word tende a capturar melhor o risco operacional; BACEN tende a funcionar como benchmark regulatório.</p>
+   <div class="chart"><svg id="mcChart" viewBox="0 0 1180 460"></svg></div>
+   <div class="table-wrap"><table id="mcTable"></table></div>
+  </section>
+
+  <section id="financeiro" class="card">
+   <h3>Impacto financeiro da divergência</h3>
+   <div class="grid grid4">
+    <div class="kpi"><span>Prêmio Word P75</span><b>R$ 43.158.551,69</b><small>cenário conservador</small></div>
+    <div class="kpi"><span>Prêmio BACEN P75</span><b>R$ 32.675.189,04</b><small>benchmark regulatório</small></div>
+    <div class="kpi"><span>Prêmio Híbrido P75</span><b>R$ 35.638.976,77</b><small>proposta recomendada</small></div>
+    <div class="kpi"><span>Dif. Word − BACEN</span><b>R$ 10.483.362,65</b><small>impacto da base</small></div>
+   </div>
+  </section>
+
+  <section id="cinco" class="card">
+   <h3>As cinco perguntas respondidas em dupla leitura</h3>
+   <div class="answer"><b>1. Quais valores médios usar?</b><br><b>Word:</b> usar saldo devedor declarado para severidade e carta média para exposição econômica. <b>BACEN:</b> usar Valor_médio_do_bem para carta e saldo integral reconstruído para severidade. <b>Parecer:</b> Word para preço, BACEN para validação estrutural.</div>
+   <div class="answer"><b>2. Qual parcela média usar?</b><br><b>Word:</b> não usar o campo de parcela média como severidade por inconsistência de multiplicador. <b>BACEN:</b> não há parcela média operacional. <b>Parecer:</b> usar saldo devedor, não parcela.</div>
+   <div class="answer"><b>3. Tradicional ou ADM?</b><br>Nas duas bases, a recomendação é ADM ou tradicional com governança de ADM, porque recuperação, cobrança, gatilhos e acompanhamento mensal são determinantes.</div>
+   <div class="answer"><b>4. Qual prazo médio usar?</b><br><b>Word:</b> usar prazos médios informados. <b>BACEN:</b> usar prazo regulatório e meses remanescentes. <b>Parecer:</b> usar BACEN para validação de prazo e Word para cotação operacional.</div>
+   <div class="answer"><b>5. Taxa menor que Fundo de Reserva?</b><br><b>Word:</b> possível no consolidado, mas sensível por segmento. <b>BACEN:</b> mais favorável como benchmark. <b>Parecer:</b> viável com taxa híbrida, mitigadores, recuperação compartilhada e revisão periódica.</div>
+  </section>
+
+  <section id="recomendacao" class="card">
+   <h3>Recomendação atuarial final</h3>
+   <div class="callout good"><b>Preço recomendado:</b> usar o cenário Híbrido como base de negociação. O Word deve ser usado como teto técnico conservador. O BACEN deve ser usado como piso regulatório e validação estrutural.</div>
+   <div class="callout warning"><b>Condições de aceitação:</b> confirmar regra de cobertura, se será saldo integral ou fundo comum, formalizar compartilhamento de recuperação, manter rastreadores para bens móveis relevantes, aplicar limite por CPF e criar gatilhos de revisão por sinistralidade.</div>
+  </section>
+
+  <section id="simulador" class="card">
+   <h3>Simulador comparativo</h3>
+   <div class="form">
+    <div><label>Segmento</label><select id="simSeg"></select></div>
+    <div><label>Cenário</label><select id="simScen"><option>Word</option><option>BACEN</option><option selected>Híbrido</option></select></div>
+    <div><label>Percentil</label><select id="simPct"><option value="p75" selected>P75</option><option value="p90">P90</option><option value="p95">P95</option><option value="p99">P99</option></select></div>
+    <div><label>Comissão (%)</label><input id="simCom" value="52" type="number"></div>
+    <div><label>Margem+Despesa+Colchão (%)</label><input id="simLoad" value="32" type="number"></div>
+    <div><label>Peso Word no híbrido (%)</label><input id="simWeight" value="65" type="number"></div>
+   </div>
+   <div class="grid grid4" style="margin-top:16px">
+    <div class="kpi"><span>Taxa simulada</span><b id="simRate">-</b><small>comercial ajustada</small></div>
+    <div class="kpi"><span>Prêmio estimado</span><b id="simPremium">-</b><small>exposição × taxa</small></div>
+    <div class="kpi"><span>Fonte recomendada</span><b id="simSource">-</b><small>por cenário</small></div>
+    <div class="kpi"><span>Status</span><b id="simStatus">-</b><small>taxa vs FR</small></div>
+   </div>
+  </section>
+
+  <div class="footer">Gerado em 09/07/2026 01:27. Parecer comparativo baseado nos estudos Word Only e BACEN Only. Requer validação formal antes de proposta vinculante.</div>
+ </main>
+</div>
+</div>
+
+<script>
+const DATA = [{"segmento": "Auto", "grupos_word": 43, "cotas_word": 42450, "taxa_adm_word": 18.31, "fr_word": 1.99, "carta_media_word": 92903.0, "saldo_media_word": 30972, "prazo_media_word": 132, "inad_pre_word": 16.18, "inad_pos_word": 18.68, "exposicao_saldo_word": 1314761400, "p75_word": 2.053945, "p90_word": 2.840421, "p95_word": 3.427309, "p99_word": 4.835139, "premio_p75_word": 27004481.86612, "premio_p90_word": 37344758.245056, "grupos_bacen": 58, "cotas_bacen": 47413.0, "taxa_adm_bacen": 17.732888, "fr_bacen": 1.99, "carta_media_bacen": 55801.689189, "saldo_media_bacen": 39292.258205, "prazo_media_bacen": 137.865585, "inad_pre_bacen": 7.535908, "inad_pos_bacen": 4.962774, "exposicao_saldo_bacen": 1862963838.251215, "p75_bacen": 0.796458, "p90_bacen": 1.11009, "p95_bacen": 1.347064, "p99_bacen": 1.918419, "premio_p75_bacen": 14837724.41693, "premio_p90_bacen": 20680575.600824, "dif_grupos_pct": 34.8837209302, "dif_grupos_abs": 15, "dif_cotas_pct": 11.691401649, "dif_cotas_abs": 4963.0, "dif_taxa_adm_pct": -3.1518951393, "dif_taxa_adm_abs": -0.577112, "dif_carta_media_pct": -39.9355357857, "dif_carta_media_abs": -37101.310811, "dif_saldo_media_pct": 26.8638066802, "dif_saldo_media_abs": 8320.258205, "dif_prazo_media_pct": 4.443625, "dif_prazo_media_abs": 5.865585, "dif_inad_pre_pct": -53.4245488257, "dif_inad_pre_abs": -8.644092, "dif_inad_pos_pct": -73.4326873662, "dif_inad_pos_abs": -13.717226, "dif_exposicao_saldo_pct": 41.6959638647, "dif_exposicao_saldo_abs": 548202438.251215, "dif_p75_pct": -61.2230123007, "dif_p75_abs": -1.257487, "dif_p90_pct": -60.9181174199, "dif_p90_abs": -1.730331, "dif_p95_pct": -60.6961613324, "dif_p95_abs": -2.080245, "dif_p99_pct": -60.3233950461, "dif_p99_abs": -2.91672, "dif_premio_p75_pct": -45.0545857888, "dif_premio_p75_abs": -12166757.44919, "p75_hibrido": 1.61382455, "p90_hibrido": 2.23480515, "premio_p75_hibrido": 21217942.2471237, "status_hibrido": "Abaixo FR", "recomendacao": "Viável com governança"}, {"segmento": "Moto", "grupos_word": 11, "cotas_word": 35114, "taxa_adm_word": 20.05, "fr_word": 2.2, "carta_media_word": 62670.4, "saldo_media_word": 39804, "prazo_media_word": 85, "inad_pre_word": 16.37, "inad_pos_word": 7.17, "exposicao_saldo_word": 1397677656, "p75_word": 0.300754, "p90_word": 0.437303, "p95_word": 0.542471, "p99_word": 0.80058, "premio_p75_word": 4203570.412033, "premio_p90_word": 6112088.810674, "grupos_bacen": 44, "cotas_bacen": 40028.0, "taxa_adm_bacen": 19.929465, "fr_bacen": 2.2, "carta_media_bacen": 43701.155099, "saldo_media_bacen": 29912.14571, "prazo_media_bacen": 137.595783, "inad_pre_bacen": 9.241031, "inad_pos_bacen": 1.426501, "exposicao_saldo_bacen": 1197323368.480429, "p75_bacen": 0.182691, "p90_bacen": 0.267998, "p95_bacen": 0.334017, "p99_bacen": 0.49782, "premio_p75_bacen": 2187404.771065, "premio_p90_bacen": 3208801.143292, "dif_grupos_pct": 300.0, "dif_grupos_abs": 33, "dif_cotas_pct": 13.9944181808, "dif_cotas_abs": 4914.0, "dif_taxa_adm_pct": -0.6011720698, "dif_taxa_adm_abs": -0.120535, "dif_carta_media_pct": -30.2682684345, "dif_carta_media_abs": -18969.244901, "dif_saldo_media_pct": -24.8514076223, "dif_saldo_media_abs": -9891.85429, "dif_prazo_media_pct": 61.8773917647, "dif_prazo_media_abs": 52.595783, "dif_inad_pre_pct": -43.5489859499, "dif_inad_pre_abs": -7.128969, "dif_inad_pos_pct": -80.1045885635, "dif_inad_pos_abs": -5.743499, "dif_exposicao_saldo_pct": -14.334799348, "dif_exposicao_saldo_abs": -200354287.51957107, "dif_p75_pct": -39.2556707475, "dif_p75_abs": -0.118063, "dif_p90_pct": -38.7157188494, "dif_p90_abs": -0.169305, "dif_p95_pct": -38.4267546099, "dif_p95_abs": -0.208454, "dif_p99_pct": -37.8175822529, "dif_p99_abs": -0.30276, "dif_premio_p75_pct": -47.9631704324, "dif_premio_p75_abs": -2016165.640968, "p75_hibrido": 0.25943195, "p90_hibrido": 0.37804625, "premio_p75_hibrido": 3626022.3976750923, "status_hibrido": "Abaixo FR", "recomendacao": "Confortável"}, {"segmento": "Imóvel", "grupos_word": 13, "cotas_word": 20869, "taxa_adm_word": 21.52, "fr_word": 1.74, "carta_media_word": 277073.0, "saldo_media_word": 266277, "prazo_media_word": 255, "inad_pre_word": 14.61, "inad_pos_word": 9.32, "exposicao_saldo_word": 5556934713, "p75_word": 0.066361, "p90_word": 0.107267, "p95_word": 0.141105, "p99_word": 0.229112, "premio_p75_word": 3687635.733368, "premio_p90_word": 5960753.146135, "grupos_bacen": 15, "cotas_bacen": 23912.0, "taxa_adm_bacen": 21.843167, "fr_bacen": 1.74, "carta_media_bacen": 236990.558096, "saldo_media_bacen": 225450.336172, "prazo_media_bacen": 228.976455, "inad_pre_bacen": 9.434594, "inad_pos_bacen": 1.00368, "exposicao_saldo_bacen": 5390968438.548159, "p75_bacen": 0.088313, "p90_bacen": 0.143473, "p95_bacen": 0.189513, "p99_bacen": 0.309793, "premio_p75_bacen": 4760914.457682, "premio_p90_bacen": 7734572.050444, "dif_grupos_pct": 15.3846153846, "dif_grupos_abs": 2, "dif_cotas_pct": 14.5814365806, "dif_cotas_abs": 3043.0, "dif_taxa_adm_pct": 1.5017053903, "dif_taxa_adm_abs": 0.323167, "dif_carta_media_pct": -14.4663831929, "dif_carta_media_abs": -40082.441904, "dif_saldo_media_pct": -15.33240341, "dif_saldo_media_abs": -40826.663828, "dif_prazo_media_pct": -10.2053117647, "dif_prazo_media_abs": -26.023545, "dif_inad_pre_pct": -35.4237234771, "dif_inad_pre_abs": -5.175406, "dif_inad_pos_pct": -89.2309012876, "dif_inad_pos_abs": -8.31632, "dif_exposicao_saldo_pct": -2.9866515089, "dif_exposicao_saldo_abs": -165966274.45184135, "dif_p75_pct": 33.0796702883, "dif_p75_abs": 0.021952, "dif_p90_pct": 33.7531580076, "dif_p90_abs": 0.036206, "dif_p95_pct": 34.3063675986, "dif_p95_abs": 0.048408, "dif_p99_pct": 35.2146548413, "dif_p99_abs": 0.080681, "dif_premio_p75_pct": 29.1047923905, "dif_premio_p75_abs": 1073278.7243139995, "p75_hibrido": 0.0740442, "p90_hibrido": 0.1199391, "premio_p75_hibrido": 4114587.852763146, "status_hibrido": "Abaixo FR", "recomendacao": "Confortável"}, {"segmento": "Pesados", "grupos_word": 8, "cotas_word": 8584, "taxa_adm_word": 13.7, "fr_word": 1.22, "carta_media_word": 237184.0, "saldo_media_word": 30972, "prazo_media_word": 165, "inad_pre_word": 12.3, "inad_pos_word": 12.7, "exposicao_saldo_word": 265863648, "p75_word": 0.765472, "p90_word": 1.167044, "p95_word": 1.488701, "p99_word": 2.314189, "premio_p75_word": 2035111.593452, "premio_p90_word": 3102746.409664, "grupos_bacen": 25, "cotas_bacen": 8411.0, "taxa_adm_bacen": 13.113348, "fr_bacen": 1.22, "carta_media_bacen": 189323.18109, "saldo_media_bacen": 152234.452202, "prazo_media_bacen": 163.720485, "inad_pre_bacen": 7.95387, "inad_pos_bacen": 2.175722, "exposicao_saldo_bacen": 1280443977.470041, "p75_bacen": 0.773496, "p90_bacen": 1.193815, "p95_bacen": 1.534279, "p99_bacen": 2.416126, "premio_p75_bacen": 9904184.87983, "premio_p90_bacen": 15286132.573785, "dif_grupos_pct": 212.5, "dif_grupos_abs": 17, "dif_cotas_pct": -2.0153774464, "dif_cotas_abs": -173.0, "dif_taxa_adm_pct": -4.2821313869, "dif_taxa_adm_abs": -0.586652, "dif_carta_media_pct": -20.1787721389, "dif_carta_media_abs": -47860.81891, "dif_saldo_media_pct": 391.5228341793, "dif_saldo_media_abs": 121262.452202, "dif_prazo_media_pct": -0.7754636364, "dif_prazo_media_abs": -1.279515, "dif_inad_pre_pct": -35.3343902439, "dif_inad_pre_abs": -4.34613, "dif_inad_pos_pct": -82.8683307087, "dif_inad_pos_abs": -10.524278, "dif_exposicao_saldo_pct": 381.6167938349, "dif_exposicao_saldo_abs": 1014580329.470041, "dif_p75_pct": 1.0482421303, "dif_p75_abs": 0.008024, "dif_p90_pct": 2.2939152251, "dif_p90_abs": 0.026771, "dif_p95_pct": 3.0615953103, "dif_p95_abs": 0.045578, "dif_p99_pct": 4.4048692652, "dif_p99_abs": 0.101937, "dif_premio_p75_pct": 386.6654443765, "dif_premio_p75_abs": 7869073.286378001, "p75_hibrido": 0.7682804, "p90_hibrido": 1.17641385, "premio_p75_hibrido": 2042578.2983089918, "status_hibrido": "Abaixo FR", "recomendacao": "Confortável"}, {"segmento": "Outros Bens", "grupos_word": 13, "cotas_word": 13434, "taxa_adm_word": 21.94, "fr_word": 1.76, "carta_media_word": 30152.0, "saldo_media_word": 21748, "prazo_media_word": 125, "inad_pre_word": 20.14, "inad_pos_word": 19.06, "exposicao_saldo_word": 292162632, "p75_word": 2.126703, "p90_word": 3.01945, "p95_word": 3.706295, "p99_word": 5.351985, "premio_p75_word": 6213432.23169, "premio_p90_word": 8821704.526441, "grupos_bacen": 12, "cotas_bacen": 16419.0, "taxa_adm_bacen": 21.359454, "fr_bacen": 1.76, "carta_media_bacen": 16888.610386, "saldo_media_bacen": 10384.863209, "prazo_media_bacen": 108.067117, "inad_pre_bacen": 3.995371, "inad_pos_bacen": 5.158658, "exposicao_saldo_bacen": 170509069.031335, "p75_bacen": 0.563788, "p90_bacen": 0.807932, "p95_bacen": 0.996806, "p99_bacen": 1.456117, "premio_p75_bacen": 961309.724157, "premio_p90_bacen": 1377596.649107, "dif_grupos_pct": -7.6923076923, "dif_grupos_abs": -1, "dif_cotas_pct": 22.2197409558, "dif_cotas_abs": 2985.0, "dif_taxa_adm_pct": -2.6460619872, "dif_taxa_adm_abs": -0.580546, "dif_carta_media_pct": -43.9884240316, "dif_carta_media_abs": -13263.389614, "dif_saldo_media_pct": -52.2491116011, "dif_saldo_media_abs": -11363.136791, "dif_prazo_media_pct": -13.5463064, "dif_prazo_media_abs": -16.932883, "dif_inad_pre_pct": -80.1620109235, "dif_inad_pre_abs": -16.144629, "dif_inad_pos_pct": -72.9346379853, "dif_inad_pos_abs": -13.901342, "dif_exposicao_saldo_pct": -41.6389878938, "dif_exposicao_saldo_abs": -121653562.968665, "dif_p75_pct": -73.4900453895, "dif_p75_abs": -1.562915, "dif_p90_pct": -73.2424116975, "dif_p90_abs": -2.211518, "dif_p95_pct": -73.1050550482, "dif_p95_abs": -2.709489, "dif_p99_pct": -72.7929543898, "dif_p99_abs": -3.895868, "dif_premio_p75_pct": -84.528523233, "dif_premio_p75_abs": -5252122.507533, "p75_hibrido": 1.57968275, "p90_hibrido": 2.2454187, "premio_p75_hibrido": 4615242.69964998, "status_hibrido": "Abaixo FR", "recomendacao": "Viável com governança"}, {"segmento": "Serviços", "grupos_word": 2, "cotas_word": 653, "taxa_adm_word": 24.56, "fr_word": 5.0, "carta_media_word": 8714.0, "saldo_media_word": 9466, "prazo_media_word": 120, "inad_pre_word": 17.41, "inad_pos_word": 22.85, "exposicao_saldo_word": 6181298, "p75_word": 0.231664, "p90_word": 0.381677, "p95_word": 0.510552, "p99_word": 0.862637, "premio_p75_word": 14319.854407, "premio_p90_word": 23592.606421, "grupos_bacen": 2, "cotas_bacen": 874.0, "taxa_adm_bacen": 23.416773, "fr_bacen": 5.0, "carta_media_bacen": 13025.037849, "saldo_media_bacen": 4403.333339, "prazo_media_bacen": 120.208238, "inad_pre_bacen": 3.089245, "inad_pos_bacen": 9.839817, "exposicao_saldo_bacen": 3848513.338055, "p75_bacen": 0.614544, "p90_bacen": 1.03166, "p95_bacen": 1.396219, "p99_bacen": 2.412906, "premio_p75_bacen": 23650.792383, "premio_p90_bacen": 39703.555737, "dif_grupos_pct": 0.0, "dif_grupos_abs": 0, "dif_cotas_pct": 33.843797856, "dif_cotas_abs": 221.0, "dif_taxa_adm_pct": -4.6548330619, "dif_taxa_adm_abs": -1.143227, "dif_carta_media_pct": 49.4725481868, "dif_carta_media_abs": 4311.037849, "dif_saldo_media_pct": -53.4826395626, "dif_saldo_media_abs": -5062.666661, "dif_prazo_media_pct": 0.1735316667, "dif_prazo_media_abs": 0.208238, "dif_inad_pre_pct": -82.2559161401, "dif_inad_pre_abs": -14.320755, "dif_inad_pos_pct": -56.9373435449, "dif_inad_pos_abs": -13.010183, "dif_exposicao_saldo_pct": -37.739398132, "dif_exposicao_saldo_abs": -2332784.661945, "dif_p75_pct": 165.2738448788, "dif_p75_abs": 0.38288, "dif_p90_pct": 170.2966120568, "dif_p90_abs": 0.649983, "dif_p95_pct": 173.4724376753, "dif_p95_abs": 0.885667, "dif_p99_pct": 179.71278765, "dif_p99_abs": 1.550269, "dif_premio_p75_pct": 65.160843894, "dif_premio_p75_abs": 9330.937976, "p75_hibrido": 0.365672, "p90_hibrido": 0.60917105, "premio_p75_hibrido": 22603.27602256, "status_hibrido": "Abaixo FR", "recomendacao": "Confortável"}];
+const SCORES = [{"variavel": "Grupos ativos", "fonte_preferida": "BACEN", "peso": 9, "word_score": 70, "bacen_score": 95, "racional": "Estrutura de grupos é regulatória e auditável no BACEN; Word é útil para validação operacional."}, {"variavel": "Cotas ativas", "fonte_preferida": "BACEN", "peso": 10, "word_score": 75, "bacen_score": 95, "racional": "Cotas são informadas regulatoriamente por grupo; diferenças de data-base precisam ser reconciliadas."}, {"variavel": "Valor médio da carta", "fonte_preferida": "BACEN", "peso": 9, "word_score": 75, "bacen_score": 92, "racional": "O BACEN contém Valor_médio_do_bem por grupo, com melhor granularidade."}, {"variavel": "Saldo devedor", "fonte_preferida": "Word", "peso": 10, "word_score": 88, "bacen_score": 68, "racional": "Word informa saldo devedor da carteira; BACEN exige reconstrução atuarial do saldo integral."}, {"variavel": "Prazo médio", "fonte_preferida": "BACEN", "peso": 7, "word_score": 75, "bacen_score": 90, "racional": "BACEN traz prazo por grupo e meses remanescentes."}, {"variavel": "Taxa de administração", "fonte_preferida": "BACEN", "peso": 7, "word_score": 78, "bacen_score": 90, "racional": "BACEN permite média ponderada por grupo; Word é uma média consolidada declarada."}, {"variavel": "Fundo de reserva", "fonte_preferida": "Word", "peso": 7, "word_score": 90, "bacen_score": 60, "racional": "A planilha BACEN usada não contém FR diretamente; foi necessário reaproveitar a informação do Word."}, {"variavel": "Inadimplência pós", "fonte_preferida": "Híbrida", "peso": 10, "word_score": 88, "bacen_score": 85, "racional": "Word mostra visão operacional; BACEN mostra visão regulatória. Divergências afetam diretamente frequência."}, {"variavel": "Novas inadimplências", "fonte_preferida": "Word", "peso": 9, "word_score": 90, "bacen_score": 45, "racional": "BACEN não traz 1CC operacional; Word contém novas inadimplências por segmento."}, {"variavel": "Sinistros/indenizações", "fonte_preferida": "Word", "peso": 10, "word_score": 85, "bacen_score": 25, "racional": "BACEN não traz sinistros da apólice; Word contém prêmios e indenizações informadas."}, {"variavel": "Recuperações", "fonte_preferida": "Word", "peso": 8, "word_score": 80, "bacen_score": 20, "racional": "Recuperação é operacional e não aparece na base regulatória."}];
+const MC = [{"segmento": "Auto", "media": 1.619162, "p50": 1.40874, "p75": 2.053945, "p90": 2.840421, "p95": 3.427309, "p99": 4.835139, "fr": 1.99, "base": "Word"}, {"segmento": "Moto", "media": 0.233691, "p50": 0.194261, "p75": 0.300754, "p90": 0.437303, "p95": 0.542471, "p99": 0.80058, "fr": 2.2, "base": "Word"}, {"segmento": "Imóvel", "media": 0.051227, "p50": 0.03754, "p75": 0.066361, "p90": 0.107267, "p95": 0.141105, "p99": 0.229112, "fr": 1.74, "base": "Word"}, {"segmento": "Pesados", "media": 0.591385, "p50": 0.465367, "p75": 0.765472, "p90": 1.167044, "p95": 1.488701, "p99": 2.314189, "fr": 1.22, "base": "Word"}, {"segmento": "Outros Bens", "media": 1.666631, "p50": 1.416047, "p75": 2.126703, "p90": 3.01945, "p95": 3.706295, "p99": 5.351985, "fr": 1.76, "base": "Word"}, {"segmento": "Serviços", "media": 0.181008, "p50": 0.128752, "p75": 0.231664, "p90": 0.381677, "p95": 0.510552, "p99": 0.862637, "fr": 5.0, "base": "Word"}, {"segmento": "Consolidado", "media": 0.383239, "p50": 0.355312, "p75": 0.457938, "p90": 0.577952, "p95": 0.666537, "p99": 0.87619, "fr": 1.837284, "base": "Word"}, {"segmento": "Auto", "media": 0.627181, "p50": 0.541357, "p75": 0.796458, "p90": 1.11009, "p95": 1.347064, "p99": 1.918419, "fr": 1.99, "base": "BACEN"}, {"segmento": "Moto", "media": 0.142058, "p50": 0.117043, "p75": 0.182691, "p90": 0.267998, "p95": 0.334017, "p99": 0.49782, "fr": 2.2, "base": "BACEN"}, {"segmento": "Imóvel", "media": 0.068301, "p50": 0.049708, "p75": 0.088313, "p90": 0.143473, "p95": 0.189513, "p99": 0.309793, "fr": 1.74, "base": "BACEN"}, {"segmento": "Pesados", "media": 0.599039, "p50": 0.464463, "p75": 0.773496, "p90": 1.193815, "p95": 1.534279, "p99": 2.416126, "fr": 1.22, "base": "BACEN"}, {"segmento": "Outros Bens", "media": 0.441829, "p50": 0.372047, "p75": 0.563788, "p90": 0.807932, "p95": 0.996806, "p99": 1.456117, "fr": 1.76, "base": "BACEN"}, {"segmento": "Serviços", "media": 0.483456, "p50": 0.334997, "p75": 0.614544, "p90": 1.03166, "p95": 1.396219, "p99": 2.412906, "fr": 5.0, "base": "BACEN"}, {"segmento": "Consolidado", "media": 0.257514, "p50": 0.239601, "p75": 0.309713, "p90": 0.390069, "p95": 0.448466, "p99": 0.583321, "fr": 1.777011, "base": "BACEN"}];
+const CONS = [{"segmento": "Consolidado", "media": 0.383239, "p50": 0.355312, "p75": 0.457938, "p90": 0.577952, "p95": 0.666537, "p99": 0.87619, "fr": 1.837284, "base": "Word"}, {"segmento": "Consolidado", "media": 0.257514, "p50": 0.239601, "p75": 0.309713, "p90": 0.390069, "p95": 0.448466, "p99": 0.583321, "fr": 1.777011, "base": "BACEN"}];
+const TOTALS = {"word_exposicao": 8833581347.0, "bacen_exposicao": 9906057205.119234, "word_premio_p75": 43158551.69106999, "bacen_premio_p75": 32675189.042046994, "hybrid_premio_p75": 35638976.77154347, "word_p75_cons": 0.457938, "bacen_p75_cons": 0.309713, "hybrid_p75_cons": 0.4034487867556338, "word_p90_cons": 0.577952, "bacen_p90_cons": 0.390069, "word_quality": 81.41666666666667, "bacen_quality": 69.35416666666667, "hybrid_quality": 89.40625};
+
+function brMoney(v){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2}).format(Number(v)||0)}
+function brNum(v,d=0){return new Intl.NumberFormat('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(v)||0)}
+function brPct(v,d=2){return brNum(v,d)+'%'}
+function toggleMenu(){const a=document.querySelector('aside');a.style.display=a.style.display==='block'?'none':'block'}
+function badgeRec(v){if(v==='Confortável')return '<span class="badge ok">Confortável</span>'; if(v==='Viável com governança')return '<span class="badge warnb">Viável c/ governança</span>'; return '<span class="badge bad">Rever</span>'}
+function table(id, cols, rows){document.getElementById(id).innerHTML='<thead><tr>'+cols.map(c=>`<th>${c.l}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>`<td>${c.f?c.f(r[c.k],r):r[c.k]}</td>`).join('')+'</tr>').join('')+'</tbody>'}
+
+function initTables(){
+ table('scoreTable', [
+  {k:'variavel',l:'Variável'},{k:'fonte_preferida',l:'Fonte preferida'},{k:'peso',l:'Peso'},{k:'word_score',l:'Score Word',f:v=>brPct(v,1)},{k:'bacen_score',l:'Score BACEN',f:v=>brPct(v,1)},{k:'racional',l:'Racional'}
+ ], SCORES);
+ table('auditTable', [
+  {k:'segmento',l:'Segmento'},{k:'cotas_word',l:'Cotas Word',f:v=>brNum(v)},{k:'cotas_bacen',l:'Cotas BACEN',f:v=>brNum(v)},{k:'dif_cotas_pct',l:'Dif cotas',f:v=>brPct(v,1)},
+  {k:'saldo_media_word',l:'Saldo Word',f:v=>brMoney(v)},{k:'saldo_media_bacen',l:'Saldo BACEN',f:v=>brMoney(v)},{k:'dif_saldo_media_pct',l:'Dif saldo',f:v=>brPct(v,1)},
+  {k:'inad_pos_word',l:'Inad pós Word',f:v=>brPct(v,2)},{k:'inad_pos_bacen',l:'Inad pós BACEN',f:v=>brPct(v,2)},{k:'dif_inad_pos_abs',l:'Dif inad pp',f:v=>brPct(v,2)}
+ ], DATA);
+ table('quoteTable', [
+  {k:'segmento',l:'Segmento'},{k:'fr_word',l:'FR',f:v=>brPct(v,2)},{k:'p75_word',l:'Word P75',f:v=>brPct(v,4)},{k:'p75_bacen',l:'BACEN P75',f:v=>brPct(v,4)},{k:'p75_hibrido',l:'Híbrido P75',f:v=>brPct(v,4)},
+  {k:'premio_p75_word',l:'Prêmio Word',f:v=>brMoney(v)},{k:'premio_p75_bacen',l:'Prêmio BACEN',f:v=>brMoney(v)},{k:'premio_p75_hibrido',l:'Prêmio Híbrido',f:v=>brMoney(v)},{k:'recomendacao',l:'Recomendação',f:v=>badgeRec(v)}
+ ], DATA);
+ table('mcTable', [
+  {k:'segmento',l:'Segmento'},{k:'base',l:'Base'},{k:'media',l:'Média',f:v=>brPct(v,4)},{k:'p75',l:'P75',f:v=>brPct(v,4)},{k:'p90',l:'P90',f:v=>brPct(v,4)},{k:'p95',l:'P95',f:v=>brPct(v,4)},{k:'p99',l:'P99',f:v=>brPct(v,4)}
+ ], MC.filter(r=>r.segmento==='Consolidado'));
+}
+
+const ns='http://www.w3.org/2000/svg';
+function svg(id){let e=document.getElementById(id);e.innerHTML='';return e}
+function add(g,t,a,txt){let e=document.createElementNS(ns,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;g.appendChild(e);return e}
+function grouped(id,title,series,ymax,money=false,pct=false){
+ const g=svg(id),W=1180,H=460,ml=90,mt=42,mb=90,mr=20,pw=W-ml-mr,ph=H-mt-mb; add(g,'rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ for(let i=0;i<=5;i++){let t=ymax*i/5,y=mt+ph-(t/ymax)*ph;add(g,'line',{x1:ml,y1:y,x2:W-mr,y2:y,stroke:'#e5e7eb'});add(g,'text',{x:ml-8,y:y+4,'text-anchor':'end','font-size':12,fill:'#667085'},money?brNum(t/1000000,1)+'Mi':(pct?t.toFixed(1)+'%':t.toFixed(1)))}
+ const gw=pw/DATA.length,bw=gw/(series.length+1.3);
+ DATA.forEach((s,i)=>{let x0=ml+i*gw+gw*.12; series.forEach((c,j)=>{let v=Number(s[c.k]||0),bh=v/ymax*ph,x=x0+j*bw,y=mt+ph-bh;add(g,'rect',{x,y,width:bw*.82,height:Math.max(bh,1),fill:c.color,rx:4});add(g,'text',{x:x+bw*.41,y:y-5,'text-anchor':'middle','font-size':9,fill:'#344054'},c.fmt?c.fmt(v):(money?brNum(v/1000000,1):(pct?v.toFixed(2)+'%':v.toFixed(1))))});add(g,'text',{x:ml+i*gw+gw/2,y:H-45,'text-anchor':'middle','font-size':12,fill:'#101828'},s.segmento)});
+ series.forEach((c,i)=>{let x=ml+i*150;add(g,'rect',{x,y:H-22,width:12,height:12,fill:c.color,rx:2});add(g,'text',{x:x+18,y:H-12,'font-size':12,fill:'#344054'},c.label)});
+ add(g,'text',{x:W/2,y:22,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#101828'},title);
+}
+function drawCharts(){
+ grouped('diffChart','Diferenças percentuais BACEN vs Word',[
+  {k:'dif_cotas_pct',label:'Cotas',color:'#1d4ed8',fmt:v=>v.toFixed(1)+'%'},
+  {k:'dif_saldo_media_pct',label:'Saldo',color:'#b42318',fmt:v=>v.toFixed(1)+'%'},
+  {k:'dif_p75_pct',label:'Taxa P75',color:'#047857',fmt:v=>v.toFixed(1)+'%'}
+ ], 180, false, true);
+ grouped('exposureChart','Exposição por cenário',[
+  {k:'exposicao_saldo_word',label:'Word',color:'#b42318',fmt:v=>brNum(v/1000000,1)+'Mi'},
+  {k:'exposicao_saldo_bacen',label:'BACEN',color:'#1d4ed8',fmt:v=>brNum(v/1000000,1)+'Mi'}
+ ], 5600000000, true, false);
+ grouped('saldoChart','Saldo médio Word vs BACEN',[
+  {k:'saldo_media_word',label:'Word',color:'#b42318',fmt:v=>brNum(v/1000,0)+'k'},
+  {k:'saldo_media_bacen',label:'BACEN',color:'#1d4ed8',fmt:v=>brNum(v/1000,0)+'k'}
+ ], 290000, false, false);
+ grouped('rateChart','Taxa P75 Word vs BACEN vs Híbrido',[
+  {k:'p75_word',label:'Word',color:'#b42318',fmt:v=>v.toFixed(2)+'%'},
+  {k:'p75_bacen',label:'BACEN',color:'#1d4ed8',fmt:v=>v.toFixed(2)+'%'},
+  {k:'p75_hibrido',label:'Híbrido',color:'#047857',fmt:v=>v.toFixed(2)+'%'}
+ ], 3.2, false, true);
+ drawMC();
+}
+function drawMC(){
+ const g=svg('mcChart'),W=1180,H=460,ml=90,mt=42,mb=90,mr=20,pw=W-ml-mr,ph=H-mt-mb; add(g,'rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ const rows=CONS; const ymax=Math.max(...rows.map(r=>r.p99))*1.15;
+ for(let i=0;i<=5;i++){let t=ymax*i/5,y=mt+ph-(t/ymax)*ph;add(g,'line',{x1:ml,y1:y,x2:W-mr,y2:y,stroke:'#e5e7eb'});add(g,'text',{x:ml-8,y:y+4,'text-anchor':'end','font-size':12,fill:'#667085'},t.toFixed(2)+'%')}
+ const series=[['p75','#1d4ed8'],['p90','#b45309'],['p95','#b42318'],['p99','#6d28d9']],gw=pw/rows.length,bw=gw/5.6;
+ rows.forEach((s,i)=>{let x0=ml+i*gw+gw*.13;series.forEach((c,j)=>{let v=s[c[0]],bh=v/ymax*ph,x=x0+j*bw,y=mt+ph-bh;add(g,'rect',{x,y,width:bw*.82,height:bh,fill:c[1],rx:4});add(g,'text',{x:x+bw*.41,y:y-5,'text-anchor':'middle','font-size':10,fill:'#344054'},v.toFixed(2))});add(g,'text',{x:ml+i*gw+gw/2,y:H-45,'text-anchor':'middle','font-size':12,fill:'#101828'},s.base)});
+ add(g,'text',{x:W/2,y:22,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#101828'},'Monte Carlo consolidado: Word vs BACEN');
+}
+function initSim(){
+ document.getElementById('simSeg').innerHTML=DATA.map(s=>`<option>${s.segmento}</option>`).join('');
+ ['simSeg','simScen','simPct','simCom','simLoad','simWeight'].forEach(id=>document.getElementById(id).addEventListener('input',updateSim));
+ updateSim();
+}
+function updateSim(){
+ const s=DATA.find(x=>x.segmento===document.getElementById('simSeg').value);
+ const scen=document.getElementById('simScen').value, pct=document.getElementById('simPct').value;
+ const weight=Number(document.getElementById('simWeight').value||65)/100;
+ let rate, exp, source;
+ if(scen==='Word'){rate=s[pct+'_word']; exp=s.exposicao_saldo_word; source='Operacional';}
+ else if(scen==='BACEN'){rate=s[pct+'_bacen']; exp=s.exposicao_saldo_bacen; source='Regulatória';}
+ else {rate=s[pct+'_word']*weight+s[pct+'_bacen']*(1-weight); exp=s.exposicao_saldo_word; source='Híbrida';}
+ const com=Number(document.getElementById('simCom').value)||0, load=Number(document.getElementById('simLoad').value)||0;
+ const newRisk=Math.max(1,100-com-load); const adj=rate*(16/newRisk);
+ document.getElementById('simRate').textContent=brPct(adj,4);
+ document.getElementById('simPremium').textContent=brMoney(exp*adj/100);
+ document.getElementById('simSource').textContent=source;
+ const ok=adj<s.fr_word; document.getElementById('simStatus').textContent=ok?'Abaixo do FR':'Acima do FR'; document.getElementById('simStatus').style.color=ok?'#047857':'#b42318';
+}
+initTables(); drawCharts(); initSim();
+</script>
+</body>
+</html>

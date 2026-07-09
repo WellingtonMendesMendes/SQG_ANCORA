@@ -1,0 +1,20 @@
+{
+  "nome": "SAS de Cotação SQG — Âncora",
+  "versao": "entrega-final",
+  "gerado_em": "2026-07-09 01:51:52",
+  "entrada": "index.html",
+  "estudos": [
+    {
+      "arquivo": "estudos/01_parecer_word_only.html",
+      "tipo": "teto técnico conservador"
+    },
+    {
+      "arquivo": "estudos/02_parecer_bacen_only.html",
+      "tipo": "piso regulatório"
+    },
+    {
+      "arquivo": "estudos/03_parecer_comparativo_word_bacen.html",
+      "tipo": "recomendação final"
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parecer Atuarial SQG Âncora | BACEN Only</title>
+<style>
+:root{
+  --bg:#eef2f6;--paper:#fff;--ink:#101828;--muted:#667085;--line:#d0d7e2;
+  --navy:#07111f;--blue:#1d4ed8;--green:#047857;--amber:#b45309;--red:#b42318;
+  --soft-blue:#eff6ff;--soft-green:#ecfdf3;--soft-amber:#fffbeb;--soft-red:#fef3f2;
+  --shadow:0 16px 46px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 Arial,Helvetica,sans-serif}
+.app{display:grid;grid-template-columns:310px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--navy);color:white;padding:24px 18px}
+aside h1{font-size:20px;line-height:1.18;margin:5px 0 8px}
+aside p{font-size:12px;color:#cbd5e1;margin:0 0 18px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd}
+nav a{display:block;text-decoration:none;color:#e0ecff;padding:9px 11px;border-radius:11px;font-size:13px;margin:2px 0}
+nav a:hover{background:rgba(255,255,255,.09)}
+.content{min-width:0}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:11px 28px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+button{background:var(--navy);color:white;border:0;border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer}
+button.secondary{background:#f8fafc;color:var(--ink);border:1px solid var(--line)}
+main{padding:28px;max-width:1560px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#07111f,#1e3a8a 58%,#0e7490);color:white;border-radius:26px;padding:36px;box-shadow:var(--shadow);margin-bottom:18px}
+.hero h2{font-size:34px;line-height:1.12;margin:0 0 9px}
+.hero p{max-width:1160px;color:#dbeafe;margin:0 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;color:#eff6ff;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.11);padding:6px 10px;border-radius:999px}
+.grid{display:grid;gap:16px}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:23px;margin-bottom:18px;box-shadow:var(--shadow);overflow:hidden}
+.card h3{font-size:22px;margin:0 0 12px}
+.card h4{font-size:16px;margin:18px 0 8px}
+.kpi{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi b{display:block;font-size:23px;line-height:1.15;margin-top:6px}
+.kpi small{color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:white;margin-top:10px}
+table{border-collapse:separate;border-spacing:0;min-width:1180px;width:100%;font-size:13px}
+th,td{border-bottom:1px solid #edf2f7;padding:9px 10px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit;z-index:1}
+th{background:#f8fafc;color:#344054;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:hover td{background:#fbfdff}
+.badge{display:inline-block;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.ok{background:var(--soft-green);color:var(--green);border-color:#abefc6}
+.warnb{background:var(--soft-amber);color:var(--amber);border-color:#fedf89}
+.bad{background:var(--soft-red);color:var(--red);border-color:#fecdca}
+.callout{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.info{background:var(--soft-blue);border-color:#bfdbfe}
+.warning{background:var(--soft-amber);border-color:#fedf89}
+.answer{border-left:4px solid var(--blue);background:#f8fbff;border-radius:13px;padding:13px 15px;margin:10px 0}
+.chart{border:1px solid var(--line);border-radius:18px;padding:14px;background:white;overflow:auto;margin-top:10px}
+.chart svg{min-width:900px}
+.form{display:grid;grid-template-columns:repeat(6,minmax(135px,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#344054;margin-bottom:5px}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:white}
+.timeline{position:relative;padding-left:20px}
+.timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#cbd5e1}
+.event{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.event:before{content:"";position:absolute;left:-17px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid white;box-shadow:0 0 0 2px var(--blue)}
+.event strong{display:flex;justify-content:space-between;gap:8px}
+.footer{font-size:12px;color:var(--muted);padding:0 0 28px}
+.mobile{display:none}
+@media(max-width:1180px){
+ .app{grid-template-columns:1fr} aside{display:none;position:fixed;z-index:100;width:310px} .mobile{display:inline-block}
+ main{padding:18px} .grid4{grid-template-columns:repeat(2,minmax(0,1fr))} .grid3,.grid2{grid-template-columns:1fr} .form{grid-template-columns:repeat(2,1fr)} .hero{padding:24px} .hero h2{font-size:26px}
+}
+@media(max-width:640px){
+ main{padding:12px} .top{padding:10px 12px;align-items:flex-start;flex-direction:column} .grid4,.form{grid-template-columns:1fr} .card{padding:16px;border-radius:16px} .hero{border-radius:18px;padding:18px} .hero h2{font-size:22px} body{font-size:14px}
+}
+@media print{
+ body{background:white} .app{display:block} aside,.top{display:none!important} main{max-width:none;padding:0} .hero,.card,.kpi{box-shadow:none;break-inside:avoid} .table-wrap,.chart{overflow:visible} table{font-size:10px;min-width:0} .chart svg{min-width:0}
+}
+</style>
+
+<style id="sqg-back-home-style">
+.sqg-back-home{
+  position:fixed;right:18px;bottom:18px;z-index:99999;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 14px;border-radius:999px;
+  background:#07111f;color:#fff;text-decoration:none;
+  font:700 13px Arial,Helvetica,sans-serif;
+  box-shadow:0 12px 34px rgba(16,24,40,.22);
+}
+.sqg-back-home:hover{filter:brightness(1.12)}
+.sqg-top-home{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 12px;border-radius:999px;
+  background:#f8fafc;color:#101828;text-decoration:none;
+  border:1px solid #d0d7e2;font:700 13px Arial,Helvetica,sans-serif;
+}
+@media print{.sqg-back-home,.sqg-top-home{display:none!important}}
+@media(max-width:640px){.sqg-back-home{right:12px;bottom:12px;padding:10px 12px;font-size:12px}}
+</style>
+
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="eyebrow">Parecer atuarial</div>
+ <h1>SQG Âncora — BACEN Only</h1>
+ <p>Estudo baseado exclusivamente na base regulatória BACEN da Âncora.</p>
+ <nav>
+  <a href="#carta">Carta executiva</a>
+  <a href="#racionais">Racionais e estudos</a>
+  <a href="#base">Base BACEN</a>
+  <a href="#saldo">Saldo integral BACEN</a>
+  <a href="#perfil">Perfil da carteira</a>
+  <a href="#exposicao">Exposição e severidade</a>
+  <a href="#frequencia">Frequência</a>
+  <a href="#vida">Vida da cota</a>
+  <a href="#modelo">Modelo atuarial</a>
+  <a href="#montecarlo">Monte Carlo</a>
+  <a href="#sensibilidade">Sensibilidade</a>
+  <a href="#capital">Capital e stress</a>
+  <a href="#cotacao">Cotação</a>
+  <a href="#perguntas">5 perguntas</a>
+  <a href="#simulador">Simulador</a>
+  <a href="#conclusao">Conclusão</a>
+ </nav>
+</aside>
+<div class="content">
+ <div class="top">
+  <strong>Parecer Atuarial SQG Âncora | Base BACEN Only</strong>
+  <div><button class="secondary mobile" onclick="toggleMenu()">Menu</button><button onclick="window.print()">Exportar PDF</button></div>
+ </div>
+ <main>
+  <section class="hero">
+   <h2>Relatório Atuarial de Precificação do SQG com Base BACEN</h2>
+   <p>Versão baseada exclusivamente na planilha regulatória da Âncora. O saldo segurável foi reconstruído a partir de Valor_médio_do_bem, prazo, meses remanescentes, taxa de administração e fundo de reserva.</p>
+   <div class="chips">
+    <span class="chip">Base única: BACEN Âncora</span>
+    <span class="chip">Saldo = FC residual + TA + FR</span>
+    <span class="chip">Monte Carlo: 1.000.000 simulações</span>
+    <span class="chip">P75 como taxa-base</span>
+    <span class="chip">Comissão 52%</span>
+    <span class="chip">Margem 25%</span>
+   </div>
+  </section>
+
+  <section id="carta" class="grid grid4">
+   <div class="kpi"><span>Cotas BACEN</span><b>137.057</b><small>156 grupos</small></div>
+   <div class="kpi"><span>Exposição integral BACEN</span><b>R$ 9.906.057.205,12</b><small>cotas × saldo integral estimado</small></div>
+   <div class="kpi"><span>Taxa P75 consolidada</span><b>0,3097%</b><small>referência-base</small></div>
+   <div class="kpi"><span>Prêmio P75 estimado</span><b>R$ 32.675.189,04</b><small>sobre saldo integral BACEN</small></div>
+  </section>
+
+  <section class="card">
+   <h3>Carta executiva</h3>
+   <p>Este parecer foi elaborado com base exclusiva na planilha BACEN da Âncora. Como a base regulatória não entrega diretamente o saldo devedor integral do SQG, foi reconstruído um saldo segurável com a fórmula: Valor_médio_do_bem × (1 + Taxa de Administração + Fundo de Reserva) × (Meses restantes ÷ Prazo total).</p>
+   <div class="callout warning"><b>Conclusão técnica:</b> a taxa consolidada P75 é 0,3097% a.a. sobre saldo integral BACEN estimado. Esta é uma visão regulatória, mais padronizada, porém menos operacional do que a base Word.</div>
+  </section>
+
+  <section id="racionais" class="card">
+   <h3>Racionais e nomes dos estudos</h3>
+   <div class="table-wrap"><table id="studiesTable"></table></div>
+  </section>
+
+  <section id="base" class="card">
+   <h3>Base utilizada: exclusivamente BACEN</h3>
+   <p>Não há uso dos dados operacionais do Word para precificação nesta versão, exceto o fundo de reserva por segmento, porque a base BACEN recebida não contém esse campo como coluna própria.</p>
+   <div class="table-wrap"><table id="baseTable"></table></div>
+   <div class="callout info"><b>Limitação relevante:</b> BACEN não traz sinistros, recuperações, indenizações ou novas inadimplências 1CC. Por isso, a frequência regulatória foi aproximada usando inadimplência pós-contemplação e contemplações no mês.</div>
+  </section>
+
+  <section id="saldo" class="card">
+   <h3>Reconstrução do saldo integral BACEN</h3>
+   <div class="answer"><b>Fórmula:</b> Saldo Integral = Valor_médio_do_bem × (1 + Taxa Administração + Fundo Reserva) × (Meses restantes ÷ Prazo total).</div>
+   <div class="chart"><svg id="saldoChart" viewBox="0 0 1120 440"></svg></div>
+   <div class="table-wrap"><table id="saldoTable"></table></div>
+  </section>
+
+  <section id="perfil" class="card">
+   <h3>Perfil da carteira</h3>
+   <div class="grid grid2">
+    <div class="chart"><svg id="exposureChart" viewBox="0 0 1120 440"></svg></div>
+    <div class="chart"><svg id="countChart" viewBox="0 0 1120 440"></svg></div>
+   </div>
+  </section>
+
+  <section id="exposicao" class="card">
+   <h3>Exposição e severidade BACEN</h3>
+   <div class="chart"><svg id="severityChart" viewBox="0 0 1120 440"></svg></div>
+   <div class="table-wrap"><table id="severityTable"></table></div>
+  </section>
+
+  <section id="frequencia" class="card">
+   <h3>Frequência regulatória de risco</h3>
+   <p>A frequência foi construída a partir de inadimplência contemplada reportada ao BACEN e uma proxy de fluxo baseada em contemplações no mês. Essa é uma limitação natural do BACEN Only.</p>
+   <div class="chart"><svg id="freqChart" viewBox="0 0 1120 440"></svg></div>
+   <div class="table-wrap"><table id="freqTable"></table></div>
+  </section>
+
+  <section id="vida" class="card">
+   <h3>Vida da cota até sinistro e recuperação</h3>
+   <div class="grid grid2">
+    <div><label>Segmento</label><select id="lifeSeg"></select><div class="timeline" id="timeline" style="margin-top:12px"></div></div>
+    <div class="chart"><svg id="lifeChart" viewBox="0 0 1120 520"></svg></div>
+   </div>
+   <div class="table-wrap"><table id="lifeTable"></table></div>
+  </section>
+
+  <section id="modelo" class="card">
+   <h3>Modelo atuarial</h3>
+   <div class="chart"><svg id="methodChart" viewBox="0 0 1120 300"></svg></div>
+   <div class="answer"><b>Fórmula central:</b> Taxa técnica = Frequência regulatória × Conversão em sinistro × Severidade × (1 − Recuperação). Taxa comercial = Taxa técnica ÷ 16%.</div>
+  </section>
+
+  <section id="montecarlo" class="card">
+   <h3>Monte Carlo BACEN Only</h3>
+   <div class="chart"><svg id="mcChart" viewBox="0 0 1120 440"></svg></div>
+   <div class="table-wrap"><table id="mcTable"></table></div>
+  </section>
+
+  <section id="sensibilidade" class="card">
+   <h3>Sensibilidade</h3>
+   <div class="chart"><svg id="tornadoChart" viewBox="0 0 1120 440"></svg></div>
+  </section>
+
+  <section id="capital" class="card">
+   <h3>Capital econômico e stress tests</h3>
+   <div class="table-wrap"><table id="capitalTable"></table></div>
+  </section>
+
+  <section id="cotacao" class="card">
+   <h3>Cotação técnica BACEN</h3>
+   <div class="table-wrap"><table id="quoteTable"></table></div>
+  </section>
+
+  <section id="perguntas" class="card">
+   <h3>Respostas às cinco perguntas</h3>
+   <div class="answer"><b>1. Quais valores médios usar?</b><br>Usar Valor_médio_do_bem para carta e saldo integral estimado para severidade.</div>
+   <div class="answer"><b>2. Qual parcela média usar?</b><br>Não usar parcela média. O BACEN não fornece parcela média operacional; a severidade é saldo integral estimado.</div>
+   <div class="answer"><b>3. Tradicional ou ADM?</b><br>Mesmo no BACEN Only, a recomendação é ADM ou tradicional com governança de ADM, porque o BACEN não captura sinistro, recuperação e cobrança.</div>
+   <div class="answer"><b>4. Qual prazo médio usar?</b><br>Usar prazo médio BACEN e meses remanescentes para reconstruir saldo residual.</div>
+   <div class="answer"><b>5. A taxa pode ser menor que o Fundo de Reserva?</b><br>Sim, conforme P75 por segmento e consolidado; mas a leitura BACEN tende a ser benchmark regulatório, não substituto integral da visão operacional.</div>
+  </section>
+
+  <section id="simulador" class="card">
+   <h3>Simulador atuarial BACEN</h3>
+   <div class="form">
+    <div><label>Segmento</label><select id="simSeg"></select></div>
+    <div><label>Percentil</label><select id="simPct"><option value="p75" selected>P75</option><option value="p90">P90</option><option value="p95">P95</option><option value="p99">P99</option></select></div>
+    <div><label>Comissão (%)</label><input id="simCom" type="number" value="52"></div>
+    <div><label>Margem (%)</label><input id="simMarg" type="number" value="25"></div>
+    <div><label>Despesa + colchão (%)</label><input id="simDesp" type="number" value="7"></div>
+    <div><label>POS (%)</label><input id="simPos" type="number" value="0"></div>
+    <div><label>Recuperação adicional (%)</label><input id="simRec" type="number" value="0"></div>
+    <div><label>Fator frequência</label><input id="simFreq" type="number" value="1" step="0.05"></div>
+    <div><label>Fator severidade</label><input id="simSev" type="number" value="1" step="0.05"></div>
+   </div>
+   <div class="grid grid4" style="margin-top:16px">
+    <div class="kpi"><span>Taxa simulada</span><b id="simRate">-</b><small>comercial ajustada</small></div>
+    <div class="kpi"><span>Prêmio estimado</span><b id="simPrem">-</b><small>exposição × taxa</small></div>
+    <div class="kpi"><span>Loss ratio implícito</span><b id="simLR">-</b><small>prêmio destinado ao risco</small></div>
+    <div class="kpi"><span>Status vs FR</span><b id="simStatus">-</b><small>comparação segmento</small></div>
+   </div>
+  </section>
+
+  <section id="conclusao" class="card">
+   <h3>Conclusão atuarial BACEN Only</h3>
+   <p>O estudo BACEN Only é mais padronizado e auditável para estrutura, cotas, carta, prazo e inadimplência regulatória. Porém, não substitui a base operacional para sinistros, recuperações, indenizações, cobrança e fluxo real de inadimplência.</p>
+   <div class="callout warning"><b>Uso recomendado:</b> tratar este estudo como benchmark regulatório de preço. Para proposta vinculante, combinar com base operacional de sinistros e recuperação.</div>
+  </section>
+
+  <div class="footer">Gerado em 09/07/2026 01:16. Base exclusiva: BACEN Âncora. Modelo de apoio técnico; requer validação atuarial formal para proposta vinculante.</div>
+ </main>
+</div>
+</div>
+
+<script>
+const DATA = [{"segmento": "Auto", "data_base": 202603, "grupos": 58, "cotas": 47413.0, "cotas_em_dia": 34700.0, "inad_pos_qtd": 2353.0, "inad_pre_qtd": 3573.0, "contempladas_mes": 350.0, "taxa_adm": 17.7328876047, "fr": 1.99, "carta_media": 55801.6891886192, "carta_min": 0.0, "carta_max": 427320.0, "prazo_media": 137.865585388, "prazo_min": 40.0, "prazo_max": 219.0, "meses_fim_media": 82.1463522663, "ratio_residual": 0.5925403318, "saldo_fc_media": 32819.3372133428, "saldo_media": 39292.2582045265, "saldo_min": 0.0, "saldo_max": 431775.7542848119, "limite_cpf": 1500000, "rastreador": "Obrigatório acima de R$ 100 mil", "inad_pre": 7.5359078734, "inad_pos": 4.9627739228, "exposicao_saldo": 1862963838.2512147, "exposicao_carta": 2645725489.5, "participacao_exposicao": 0.1880631012, "nova_inad_freq_mensal": 0.0073819417, "nova_inad_freq_anual": 0.1034716217, "ticket_nova_inad": 39292.2582045265, "saldo_carta_ratio": 0.7041410175, "media": 0.6271811089, "p50": 0.5413574051, "p75": 0.7964579941, "p90": 1.1100900176, "p95": 1.3470636998, "p99": 1.9184192299, "premio_p75": 14837724.416930337, "premio_p90": 20680575.600823857, "status_p75_vs_fr": "Abaixo FR", "capital_p95_p75": 10257585.18919021, "capital_p99_p75": 20901732.101591606}, {"segmento": "Moto", "data_base": 202603, "grupos": 44, "cotas": 40028.0, "cotas_em_dia": 29310.0, "inad_pos_qtd": 571.0, "inad_pre_qtd": 3699.0, "contempladas_mes": 116.0, "taxa_adm": 19.9294648746, "fr": 2.2, "carta_media": 43701.1550994304, "carta_min": 15708.26, "carta_max": 144034.62, "prazo_media": 137.5957829519, "prazo_min": 60.0, "prazo_max": 219.0, "meses_fim_media": 79.763265714, "ratio_residual": 0.5768115417, "saldo_fc_media": 24492.1614458312, "saldo_media": 29912.1457100137, "saldo_min": 0.0, "saldo_max": 140490.849437432, "limite_cpf": 700000, "rastreador": "Obrigatório acima de R$ 100 mil", "inad_pre": 9.2410312781, "inad_pos": 1.426501449, "exposicao_saldo": 1197323368.4804292, "exposicao_carta": 1749269836.32, "participacao_exposicao": 0.1208678028, "nova_inad_freq_mensal": 0.0028979714, "nova_inad_freq_anual": 0.0390551614, "ticket_nova_inad": 29912.1457100137, "saldo_carta_ratio": 0.6844703679, "media": 0.1420583323, "p50": 0.1170426162, "p75": 0.1826912285, "p90": 0.2679978716, "p95": 0.334016817, "p99": 0.4978196146, "premio_p75": 2187404.771065453, "premio_p90": 3208801.143292244, "status_p75_vs_fr": "Abaixo FR", "capital_p95_p75": 1811856.6339716222, "capital_p99_p75": 3773105.8070906587}, {"segmento": "Imóvel", "data_base": 202604, "grupos": 15, "cotas": 23912.0, "cotas_em_dia": 20069.0, "inad_pos_qtd": 240.0, "inad_pre_qtd": 2256.0, "contempladas_mes": 49.0, "taxa_adm": 21.8431670291, "fr": 1.74, "carta_media": 236990.5580963533, "carta_min": 84309.88, "carta_max": 542398.91, "prazo_media": 228.9764553362, "prazo_min": 180.0, "prazo_max": 330.0, "meses_fim_media": 180.4231766477, "ratio_residual": 0.7938323952, "saldo_fc_media": 182428.029311661, "saldo_media": 225450.3361721378, "saldo_min": 37152.0862276582, "saldo_max": 611243.956767917, "limite_cpf": 1500000, "rastreador": "Não aplicável como bem móvel", "inad_pre": 9.4345935095, "inad_pos": 1.0036801606, "exposicao_saldo": 5390968438.548159, "exposicao_carta": 5666918225.200001, "participacao_exposicao": 0.5442092981, "nova_inad_freq_mensal": 0.0020491803, "nova_inad_freq_anual": 0.0276012044, "ticket_nova_inad": 225450.3361721378, "saldo_carta_ratio": 0.9513051405, "media": 0.0683014976, "p50": 0.0497083098, "p75": 0.0883127867, "p90": 0.1434727756, "p95": 0.189513416, "p99": 0.309792664, "premio_p75": 4760914.457681634, "premio_p90": 7734572.0504438225, "status_p75_vs_fr": "Abaixo FR", "capital_p95_p75": 5455693.984452479, "capital_p99_p75": 11939910.2839419}, {"segmento": "Pesados", "data_base": 202603, "grupos": 25, "cotas": 8411.0, "cotas_em_dia": 6847.0, "inad_pos_qtd": 183.0, "inad_pre_qtd": 669.0, "contempladas_mes": 52.0, "taxa_adm": 13.1133479967, "fr": 1.22, "carta_media": 189323.1810902389, "carta_min": 0.0, "carta_max": 459868.42, "prazo_media": 163.7204850791, "prazo_min": 100.0, "prazo_max": 219.0, "meses_fim_media": 112.748424682, "ratio_residual": 0.7028538599, "saldo_fc_media": 133149.6495723329, "saldo_media": 152234.4522018833, "saldo_min": 0.0, "saldo_max": 409862.3081541251, "limite_cpf": 1500000, "rastreador": "Obrigatório acima de R$ 100 mil", "inad_pre": 7.9538699322, "inad_pos": 2.1757222685, "exposicao_saldo": 1280443977.4700406, "exposicao_carta": 1592397276.1499996, "participacao_exposicao": 0.12925869, "nova_inad_freq_mensal": 0.0061823802, "nova_inad_freq_anual": 0.0807157294, "ticket_nova_inad": 152234.4522018833, "saldo_carta_ratio": 0.8040983218, "media": 0.5990394203, "p50": 0.4644626409, "p75": 0.7734961509, "p90": 1.1938150238, "p95": 1.5342791336, "p99": 2.4161255423, "premio_p75": 9904184.87983011, "premio_p90": 15286132.573785374, "status_p75_vs_fr": "Abaixo FR", "capital_p95_p75": 9741399.884368889, "capital_p99_p75": 21032949.115104567}, {"segmento": "Outros Bens", "data_base": 202603, "grupos": 12, "cotas": 16419.0, "cotas_em_dia": 10898.0, "inad_pos_qtd": 847.0, "inad_pre_qtd": 656.0, "contempladas_mes": 77.0, "taxa_adm": 21.3594542908, "fr": 1.76, "carta_media": 16888.610385529, "carta_min": 7703.7, "carta_max": 97695.34, "prazo_media": 108.067117364, "prazo_min": 80.0, "prazo_max": 202.0, "meses_fim_media": 46.0974480784, "ratio_residual": 0.3905416876, "saldo_fc_media": 8434.7865810413, "saldo_media": 10384.8632091683, "saldo_min": 133.5453327996, "saldo_max": 106586.49770354, "limite_cpf": 100000, "rastreador": "Obrigatório acima de R$ 100 mil", "inad_pre": 3.9953712163, "inad_pos": 5.1586576527, "exposicao_saldo": 170509069.031335, "exposicao_carta": 277294093.92, "participacao_exposicao": 0.0172126069, "nova_inad_freq_mensal": 0.0046896888, "nova_inad_freq_anual": 0.0717522383, "ticket_nova_inad": 10384.8632091683, "saldo_carta_ratio": 0.6149033563, "media": 0.441829074, "p50": 0.372047004, "p75": 0.5637880317, "p90": 0.8079315997, "p95": 0.9968057641, "p99": 1.4561168184, "premio_p75": 961309.7241571124, "premio_p90": 1377596.6491067486, "status_p75_vs_fr": "Abaixo FR", "capital_p95_p75": 738334.50418583, "capital_p99_p75": 1521501.5068920394}, {"segmento": "Serviços", "data_base": 202603, "grupos": 2, "cotas": 874.0, "cotas_em_dia": 493.0, "inad_pos_qtd": 86.0, "inad_pre_qtd": 27.0, "contempladas_mes": 5.0, "taxa_adm": 23.4167734554, "fr": 5.0, "carta_media": 13025.0378489702, "carta_min": 8582.96, "carta_max": 14193.33, "prazo_media": 120.2082379863, "prazo_min": 120.0, "prazo_max": 121.0, "meses_fim_media": 37.2425629291, "ratio_residual": 0.3089348866, "saldo_fc_media": 3428.9393980653, "saldo_media": 4403.3333387357, "saldo_min": 3189.657875578, "saldo_max": 9017.9675173356, "limite_cpf": 50000, "rastreador": "Não aplicável", "inad_pre": 3.0892448513, "inad_pos": 9.8398169336, "exposicao_saldo": 3848513.3380550286, "exposicao_carta": 11383883.079999998, "participacao_exposicao": 0.000388501, "nova_inad_freq_mensal": 0.0057208238, "nova_inad_freq_anual": 0.0981693364, "ticket_nova_inad": 4403.3333387357, "saldo_carta_ratio": 0.3380668363, "media": 0.4834564112, "p50": 0.3349970706, "p75": 0.6145435992, "p90": 1.0316595591, "p95": 1.3962191111, "p99": 2.4129064381, "premio_p75": 23650.7923832302, "premio_p90": 39703.5557371419, "status_p75_vs_fr": "Abaixo FR", "capital_p95_p75": 30082.8863372984, "capital_p99_p75": 69210.2337210745}];
+const MC = [{"segmento": "Auto", "media": 0.6271811089, "p50": 0.5413574051, "p75": 0.7964579941, "p90": 1.1100900176, "p95": 1.3470636998, "p99": 1.9184192299, "fr": 1.99}, {"segmento": "Moto", "media": 0.1420583323, "p50": 0.1170426162, "p75": 0.1826912285, "p90": 0.2679978716, "p95": 0.334016817, "p99": 0.4978196146, "fr": 2.2}, {"segmento": "Imóvel", "media": 0.0683014976, "p50": 0.0497083098, "p75": 0.0883127867, "p90": 0.1434727756, "p95": 0.189513416, "p99": 0.309792664, "fr": 1.74}, {"segmento": "Pesados", "media": 0.5990394203, "p50": 0.4644626409, "p75": 0.7734961509, "p90": 1.1938150238, "p95": 1.5342791336, "p99": 2.4161255423, "fr": 1.22}, {"segmento": "Outros Bens", "media": 0.441829074, "p50": 0.372047004, "p75": 0.5637880317, "p90": 0.8079315997, "p95": 0.9968057641, "p99": 1.4561168184, "fr": 1.76}, {"segmento": "Serviços", "media": 0.4834564112, "p50": 0.3349970706, "p75": 0.6145435992, "p90": 1.0316595591, "p95": 1.3962191111, "p99": 2.4129064381, "fr": 5.0}, {"segmento": "Consolidado", "media": 0.2575141171, "p50": 0.2396011469, "p75": 0.3097132829, "p90": 0.390069108, "p95": 0.4484658523, "p99": 0.5833212771, "fr": 1.7770112112}];
+const LIFE = [{"segmento": "Auto", "novas_inad_qtd": 2353.0, "novas_inad_saldo": 92454683.55525084, "regularizacao_qtd": 2070.64, "persistencia_qtd": 282.36, "judicializacao_qtd": 94.12, "sinistros_qtd": 23.53, "indenizacao_bruta": 924546.8355525084, "recuperacao": 27736.4050665753, "perda_liquida": 896810.4304859331}, {"segmento": "Moto", "novas_inad_qtd": 571.0, "novas_inad_saldo": 17079835.200417835, "regularizacao_qtd": 529.888, "persistencia_qtd": 41.112, "judicializacao_qtd": 13.704, "sinistros_qtd": 3.426, "indenizacao_bruta": 102479.011202507, "recuperacao": 3074.3703360752, "perda_liquida": 99404.6408664318}, {"segmento": "Imóvel", "novas_inad_qtd": 240.0, "novas_inad_saldo": 54108080.68131307, "regularizacao_qtd": 228.48, "persistencia_qtd": 11.52, "judicializacao_qtd": 3.84, "sinistros_qtd": 0.96, "indenizacao_bruta": 216432.3227252523, "recuperacao": 2164.3232272525, "perda_liquida": 214267.9994979998}, {"segmento": "Pesados", "novas_inad_qtd": 183.0, "novas_inad_saldo": 27858904.752944645, "regularizacao_qtd": 161.04, "persistencia_qtd": 21.96, "judicializacao_qtd": 7.32, "sinistros_qtd": 1.83, "indenizacao_bruta": 278589.0475294464, "recuperacao": 8357.6714258834, "perda_liquida": 270231.3761035631}, {"segmento": "Outros Bens", "novas_inad_qtd": 847.0, "novas_inad_saldo": 8795979.138165586, "regularizacao_qtd": 745.36, "persistencia_qtd": 101.64, "judicializacao_qtd": 33.88, "sinistros_qtd": 8.47, "indenizacao_bruta": 87959.7913816559, "recuperacao": 1319.3968707248, "perda_liquida": 86640.394510931}, {"segmento": "Serviços", "novas_inad_qtd": 86.0, "novas_inad_saldo": 378686.6671312728, "regularizacao_qtd": 77.744, "persistencia_qtd": 8.256, "judicializacao_qtd": 2.752, "sinistros_qtd": 0.688, "indenizacao_bruta": 3029.4933370502, "recuperacao": 45.4424000558, "perda_liquida": 2984.0509369944}];
+const TOTAL = {"cotas": 137057, "grupos": 156, "exposicao_saldo": 9906057205.119234, "exposicao_carta": 11942988804.17, "premio_p75": 32675189.04204788, "premio_p90": 48327381.57318919, "taxa_p75_ponderada": 0.3097132828875055, "taxa_p90_ponderada": 0.3900691080276418, "taxa_p95_ponderada": 0.44846585230347497, "taxa_p99_ponderada": 0.5833212771228619, "fr_ponderado": 1.7770112112266614, "prazo_ponderado": 151.58699665102841, "saldo_ponderado": 72276.91548129052, "carta_ponderada": 87138.84591206578, "capital_p95_p75": 28034953.08250633};
+const STUDIES = ["Estudo 1 — Auditoria de Base Regulatória BACEN", "Estudo 2 — Reconstrução do Saldo Integral Segurável", "Estudo 3 — Exposição e Severidade BACEN por Segmento", "Estudo 4 — Frequência Regulatória e Proxy de Fluxo de Risco", "Estudo 5 — Simulação Estocástica Monte Carlo BACEN Only", "Estudo 6 — Jornada da Cota, Sinistro e Recuperação", "Estudo 7 — Capital Econômico, Sensibilidade e Cotação"];
+
+function brMoney(v){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2}).format(Number(v)||0)}
+function brNum(v,d=0){return new Intl.NumberFormat('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(v)||0)}
+function brPct(v,d=2){return brNum(v,d)+'%'}
+function toggleMenu(){const a=document.querySelector('aside');a.style.display=a.style.display==='block'?'none':'block'}
+function status(v){return v==='Acima FR'?'<span class="badge bad">Acima FR</span>':'<span class="badge ok">Abaixo FR</span>'}
+function table(id, cols, rows){document.getElementById(id).innerHTML='<thead><tr>'+cols.map(c=>`<th>${c.l}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>`<td>${c.f?c.f(r[c.k],r):r[c.k]}</td>`).join('')+'</tr>').join('')+'</tbody>'}
+
+function initTables(){
+ table('studiesTable', [{k:'nome',l:'Nome do estudo'},{k:'racional',l:'Racional'}], STUDIES.map((s,i)=>({nome:s,racional:[
+  'Valida estrutura regulatória, data-base e campos reportados.',
+  'Converte Valor_médio_do_bem em saldo integral segurável estimado.',
+  'Mede concentração de exposição e magnitude de perdas potenciais.',
+  'Aproxima frequência com inadimplência contemplada e contemplações no mês.',
+  'Quantifica incerteza e percentis de preço técnico BACEN.',
+  'Explica o ciclo regulatório estimado até sinistro e recuperação.',
+  'Converte o risco em preço comercial, capital e stress.'
+ ][i]})));
+ table('baseTable', [
+  {k:'segmento',l:'Segmento'},{k:'data_base',l:'Data-base'},{k:'grupos',l:'Grupos',f:v=>brNum(v)},{k:'cotas',l:'Cotas',f:v=>brNum(v)},{k:'taxa_adm',l:'Tx Adm',f:v=>brPct(v,2)},{k:'fr',l:'FR',f:v=>brPct(v,2)},{k:'carta_media',l:'Valor médio bem',f:v=>brMoney(v)},{k:'saldo_media',l:'Saldo integral estimado',f:v=>brMoney(v)},{k:'prazo_media',l:'Prazo médio',f:v=>brNum(v,1)+'m'},{k:'inad_pre',l:'Inad pré',f:v=>brPct(v,2)},{k:'inad_pos',l:'Inad pós',f:v=>brPct(v,2)}
+ ], DATA);
+ table('saldoTable', [
+  {k:'segmento',l:'Segmento'},{k:'carta_media',l:'Valor médio bem',f:v=>brMoney(v)},{k:'ratio_residual',l:'% prazo remanescente',f:v=>brPct(v*100,2)},{k:'saldo_fc_media',l:'Fundo comum residual',f:v=>brMoney(v)},{k:'taxa_adm',l:'Tx Adm',f:v=>brPct(v,2)},{k:'fr',l:'FR',f:v=>brPct(v,2)},{k:'saldo_media',l:'Saldo integral estimado',f:v=>brMoney(v)}
+ ], DATA);
+ table('severityTable', [
+  {k:'segmento',l:'Segmento'},{k:'carta_min',l:'Carta mín',f:v=>brMoney(v)},{k:'carta_media',l:'Carta média',f:v=>brMoney(v)},{k:'carta_max',l:'Carta máx',f:v=>brMoney(v)},{k:'saldo_min',l:'Saldo mín',f:v=>brMoney(v)},{k:'saldo_media',l:'Saldo médio',f:v=>brMoney(v)},{k:'saldo_max',l:'Saldo máx',f:v=>brMoney(v)},{k:'saldo_carta_ratio',l:'Saldo/Carta',f:v=>brPct(v*100,2)}
+ ], DATA);
+ table('freqTable', [
+  {k:'segmento',l:'Segmento'},{k:'inad_pre',l:'Inad pré',f:v=>brPct(v,2)},{k:'inad_pos',l:'Inad pós',f:v=>brPct(v,2)},{k:'inad_pos_qtd',l:'Qtd pós inad',f:v=>brNum(v)},{k:'contempladas_mes',l:'Contempladas mês',f:v=>brNum(v)},{k:'nova_inad_freq_anual',l:'Freq anual proxy',f:v=>brPct(v*100,2)}
+ ], DATA);
+ table('mcTable', [
+  {k:'segmento',l:'Segmento'},{k:'media',l:'Média',f:v=>brPct(v,4)},{k:'p50',l:'P50',f:v=>brPct(v,4)},{k:'p75',l:'P75',f:v=>brPct(v,4)},{k:'p90',l:'P90',f:v=>brPct(v,4)},{k:'p95',l:'P95',f:v=>brPct(v,4)},{k:'p99',l:'P99',f:v=>brPct(v,4)},{k:'fr',l:'FR',f:v=>brPct(v,2)}
+ ], MC);
+ table('capitalTable', [
+  {k:'segmento',l:'Segmento'},{k:'exposicao_saldo',l:'Exposição',f:v=>brMoney(v)},{k:'p75',l:'P75',f:v=>brPct(v,4)},{k:'p95',l:'P95',f:v=>brPct(v,4)},{k:'p99',l:'P99',f:v=>brPct(v,4)},{k:'capital_p95_p75',l:'Capital P95-P75',f:v=>brMoney(v)},{k:'capital_p99_p75',l:'Capital P99-P75',f:v=>brMoney(v)}
+ ], DATA);
+ table('quoteTable', [
+  {k:'segmento',l:'Segmento'},{k:'fr',l:'FR',f:v=>brPct(v,2)},{k:'p75',l:'Taxa P75',f:v=>brPct(v,4)},{k:'p90',l:'Taxa P90',f:v=>brPct(v,4)},{k:'premio_p75',l:'Prêmio P75',f:v=>brMoney(v)},{k:'premio_p90',l:'Prêmio P90',f:v=>brMoney(v)},{k:'status_p75_vs_fr',l:'P75 vs FR',f:v=>status(v)}
+ ], DATA);
+}
+
+const ns='http://www.w3.org/2000/svg';
+function svg(id){let e=document.getElementById(id);e.innerHTML='';return e}
+function add(g,t,a,txt){let e=document.createElementNS(ns,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;g.appendChild(e);return e}
+function grouped(id,title,series,ymax,money=false){
+ const g=svg(id),W=1120,H=440,ml=82,mt=42,mb=88,mr=20,pw=W-ml-mr,ph=H-mt-mb; add(g,'rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ for(let i=0;i<=5;i++){let t=ymax*i/5,y=mt+ph-(t/ymax)*ph;add(g,'line',{x1:ml,y1:y,x2:W-mr,y2:y,stroke:'#e5e7eb'});add(g,'text',{x:ml-8,y:y+4,'text-anchor':'end','font-size':12,fill:'#667085'},money?brNum(t/1000000,1)+'Mi':t.toFixed(1)+'%')}
+ const gw=pw/DATA.length,bw=gw/(series.length+1.3);
+ DATA.forEach((s,i)=>{let x0=ml+i*gw+gw*.12; series.forEach((c,j)=>{let v=Number(s[c.k]||0),bh=v/ymax*ph,x=x0+j*bw,y=mt+ph-bh;add(g,'rect',{x,y,width:bw*.82,height:Math.max(bh,1),fill:c.color,rx:4});add(g,'text',{x:x+bw*.41,y:y-5,'text-anchor':'middle','font-size':9,fill:'#344054'},c.fmt?c.fmt(v):(money?brNum(v/1000000,1):v.toFixed(2)))});add(g,'text',{x:ml+i*gw+gw/2,y:H-45,'text-anchor':'middle','font-size':12,fill:'#101828'},s.segmento)});
+ series.forEach((c,i)=>{let x=ml+i*150;add(g,'rect',{x,y:H-22,width:12,height:12,fill:c.color,rx:2});add(g,'text',{x:x+18,y:H-12,'font-size':12,fill:'#344054'},c.label)});
+ add(g,'text',{x:W/2,y:22,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#101828'},title);
+}
+function drawCharts(){
+ grouped('exposureChart','Exposição BACEN por saldo integral estimado',[
+  {k:'exposicao_saldo',label:'Exposição',color:'#1d4ed8',fmt:v=>brNum(v/1000000,1)+'Mi'}
+ ], 5600000000, true);
+ grouped('countChart','Cotas BACEN por segmento',[
+  {k:'cotas',label:'Cotas',color:'#047857',fmt:v=>brNum(v)}
+ ], 45000, false);
+ grouped('saldoChart','Fundo comum residual vs saldo integral estimado',[
+  {k:'saldo_fc_media',label:'Fundo comum',color:'#1d4ed8',fmt:v=>brNum(v/1000,0)+'k'},
+  {k:'saldo_media',label:'Integral',color:'#b42318',fmt:v=>brNum(v/1000,0)+'k'}
+ ], 260000, true);
+ grouped('severityChart','Valor médio do bem vs saldo integral estimado',[
+  {k:'carta_media',label:'Valor médio bem',color:'#64748b',fmt:v=>brNum(v/1000,0)+'k'},
+  {k:'saldo_media',label:'Saldo integral',color:'#b42318',fmt:v=>brNum(v/1000,0)+'k'}
+ ], 300000, true);
+ grouped('freqChart','Inadimplência pré, pós e proxy anual',[
+  {k:'inad_pre',label:'Inad pré',color:'#64748b'},
+  {k:'inad_pos',label:'Inad pós',color:'#b42318'},
+  {k:'nova_inad_freq_anual',label:'Proxy anual',color:'#1d4ed8',fmt:v=>(v*100).toFixed(1)+'%'}
+ ], 28, false);
+ drawMethod(); drawMC(); drawTornado(); renderLife();
+}
+function drawMethod(){
+ const g=svg('methodChart'),W=1120,H=300; add(g,'rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ const boxes=[['Base BACEN',55],['Saldo integral',230],['Frequência',405],['Severidade',580],['Prêmio puro',755],['Taxa comercial',930]];
+ boxes.forEach((b,i)=>{add(g,'rect',{x:b[1],y:105,width:135,height:78,rx:14,fill:i<4?'#f8fafc':'#eff6ff',stroke:'#d0d7e2'});add(g,'text',{x:b[1]+67.5,y:150,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#101828'},b[0]);if(i<boxes.length-1){add(g,'line',{x1:b[1]+135,y1:144,x2:boxes[i+1][1],y2:144,stroke:'#94a3b8','stroke-width':3});add(g,'polygon',{points:`${boxes[i+1][1]},144 ${boxes[i+1][1]-9},138 ${boxes[i+1][1]-9},150`,fill:'#94a3b8'})}});
+ add(g,'text',{x:W/2,y:38,'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#101828'},'BACEN → Saldo Integral → Frequência × Severidade → Taxa');
+}
+function drawMC(){
+ const g=svg('mcChart'),W=1120,H=440,ml=82,mt=42,mb=88,mr=20,pw=W-ml-mr,ph=H-mt-mb; add(g,'rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ const rows=MC.filter(r=>r.segmento!=='Consolidado'); const ymax=Math.max(...rows.map(r=>r.p99))*1.15;
+ for(let i=0;i<=5;i++){let t=ymax*i/5,y=mt+ph-(t/ymax)*ph; add(g,'line',{x1:ml,y1:y,x2:W-mr,y2:y,stroke:'#e5e7eb'}); add(g,'text',{x:ml-8,y:y+4,'text-anchor':'end','font-size':12,fill:'#667085'},t.toFixed(2)+'%')}
+ const series=[['p75','#1d4ed8'],['p90','#b45309'],['p95','#b42318'],['p99','#6d28d9']], gw=pw/rows.length,bw=gw/5.6;
+ rows.forEach((s,i)=>{let x0=ml+i*gw+gw*.13;series.forEach((c,j)=>{let v=s[c[0]],bh=v/ymax*ph,x=x0+j*bw,y=mt+ph-bh; add(g,'rect',{x,y,width:bw*.82,height:bh,fill:c[1],rx:4}); add(g,'text',{x:x+bw*.41,y:y-5,'text-anchor':'middle','font-size':10,fill:'#344054'},v.toFixed(2))}); add(g,'text',{x:ml+i*gw+gw/2,y:H-45,'text-anchor':'middle','font-size':12,fill:'#101828'},s.segmento)});
+ add(g,'text',{x:W/2,y:22,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#101828'},'Monte Carlo BACEN Only por segmento');
+}
+function drawTornado(){
+ const g=svg('tornadoChart'),W=1120,H=440,ml=300,mt=55,row=45; add(g,'rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ const base=TOTAL.taxa_p75_ponderada;
+ const factors=[['Frequência +20%',base*1.20],['Frequência -20%',base*.80],['Severidade +20%',base*1.20],['Severidade -20%',base*.80],['Recuperação +20%',base*.94],['POS 10%',base*.90],['Comissão 52% → 47%',base*.84],['Margem 25% → 20%',base*.88]];
+ add(g,'line',{x1:ml+260,y1:35,x2:ml+260,y2:H-35,stroke:'#101828'});
+ factors.forEach((f,i)=>{let delta=f[1]-base,w=Math.abs(delta)/base*280,x=delta>=0?ml+260:ml+260-w,y=mt+i*row; add(g,'text',{x:22,y:y+17,'font-size':13,fill:'#344054'},f[0]); add(g,'rect',{x,y,width:w,height:24,fill:delta>=0?'#b42318':'#047857',rx:4}); add(g,'text',{x:delta>=0?x+w+8:x-8,y:y+17,'text-anchor':delta>=0?'start':'end','font-size':12,fill:'#344054'},brPct(f[1],4));});
+ add(g,'text',{x:W/2,y:25,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#101828'},'Sensibilidade da taxa consolidada P75');
+}
+function lifeModel(seg){
+ const r=LIFE.find(x=>x.segmento===seg);
+ return [
+  ['Mês 0','Inadimplência contemplada BACEN',r.novas_inad_qtd,r.novas_inad_saldo,'Base regulatória de cotas contempladas inadimplentes.'],
+  ['Mês 1-2','Regularização administrativa',r.regularizacao_qtd,r.novas_inad_saldo*(r.regularizacao_qtd/r.novas_inad_qtd),'Parte estimada que regulariza.'],
+  ['Mês 3-4','Persistência da inadimplência',r.persistencia_qtd,r.novas_inad_saldo*(r.persistencia_qtd/r.novas_inad_qtd),'Risco de cobrança intensiva.'],
+  ['Mês 5-8','Judicialização / cobrança avançada',r.judicializacao_qtd,r.novas_inad_saldo*(r.judicializacao_qtd/r.novas_inad_qtd),'Subgrupo com maior propensão a sinistro.'],
+  ['Mês 9-12','Sinistro indenizável',r.sinistros_qtd,r.indenizacao_bruta,'Estimativa de conversão em sinistro.'],
+  ['Mês 12-24','Recuperação',r.sinistros_qtd,r.recuperacao,'Valores recuperáveis caso haja repasse.'],
+  ['Encerramento','Perda líquida',r.sinistros_qtd,r.perda_liquida,'Perda após recuperação estimada.']
+ ];
+}
+function renderLife(){
+ const seg=document.getElementById('lifeSeg').value; const rows=lifeModel(seg);
+ document.getElementById('timeline').innerHTML=rows.map(r=>`<div class="event"><strong><span>${r[0]}</span><em>${brNum(r[2],2)} cotas</em></strong><b>${r[1]}</b><br><span>${brMoney(r[3])}</span><p>${r[4]}</p></div>`).join('');
+ table('lifeTable',[{k:'m',l:'Momento'},{k:'e',l:'Etapa'},{k:'q',l:'Qtd',f:v=>brNum(v,2)},{k:'v',l:'Valor',f:v=>brMoney(v)},{k:'d',l:'Leitura'}],rows.map(r=>({m:r[0],e:r[1],q:r[2],v:r[3],d:r[4]})));
+ const g=svg('lifeChart'),W=1120,H=520; add(g,'rect',{x:0,y:0,width:W,height:H,fill:'#fff'});
+ const pts=[[45,55],[420,55],[790,55],[45,230],[420,230],[790,230],[420,385]];
+ rows.forEach((r,i)=>{let [x,y]=pts[i],w=i==6?260:260,h=104,fill=i<3?'#f8fafc':(i<5?'#fffbeb':(i==5?'#ecfdf3':'#fef3f2')); add(g,'rect',{x,y,width:w,height:h,rx:14,fill,stroke:'#d0d7e2'}); add(g,'text',{x:x+12,y:y+23,'font-size':12,'font-weight':700,fill:'#101828'},r[0]); add(g,'text',{x:x+12,y:y+47,'font-size':13,'font-weight':700,fill:'#101828'},r[1].slice(0,36)); add(g,'text',{x:x+12,y:y+72,'font-size':12,fill:'#667085'},brNum(r[2],2)+' cotas'); add(g,'text',{x:x+12,y:y+92,'font-size':13,'font-weight':700,fill:i==6?'#b42318':'#047857'},brMoney(r[3]))});
+}
+function initSim(){
+ document.getElementById('simSeg').innerHTML=DATA.map(s=>`<option>${s.segmento}</option>`).join('');
+ document.getElementById('lifeSeg').innerHTML=DATA.map(s=>`<option>${s.segmento}</option>`).join('');
+ ['simSeg','simPct','simCom','simMarg','simDesp','simPos','simRec','simFreq','simSev'].forEach(id=>document.getElementById(id).addEventListener('input',updateSim));
+ document.getElementById('lifeSeg').addEventListener('input',renderLife);
+ updateSim(); renderLife();
+}
+function updateSim(){
+ const s=DATA.find(x=>x.segmento===document.getElementById('simSeg').value);
+ const pct=document.getElementById('simPct').value;
+ let rate=Number(s[pct]||s.p75);
+ const com=Number(document.getElementById('simCom').value)||0, marg=Number(document.getElementById('simMarg').value)||0, desp=Number(document.getElementById('simDesp').value)||0;
+ const pos=Number(document.getElementById('simPos').value)||0, rec=Number(document.getElementById('simRec').value)||0, ff=Number(document.getElementById('simFreq').value)||1, sf=Number(document.getElementById('simSev').value)||1;
+ const oldRisk=16, newRisk=Math.max(1,100-com-marg-desp);
+ rate=rate*(oldRisk/newRisk)*ff*sf*(1-pos/100)*(1-rec/100);
+ const premium=s.exposicao_saldo*rate/100;
+ document.getElementById('simRate').textContent=brPct(rate,4);
+ document.getElementById('simPrem').textContent=brMoney(premium);
+ document.getElementById('simLR').textContent=brPct(newRisk,1);
+ const ok=rate<s.fr; document.getElementById('simStatus').textContent=ok?'Abaixo do FR':'Acima do FR'; document.getElementById('simStatus').style.color=ok?'#047857':'#b42318';
+}
+initTables(); initSim(); drawCharts();
+</script>
+</body>
+</html>
